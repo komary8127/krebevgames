@@ -15,16 +15,18 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #ffffff;
             background-color: #0b0d17;
+            /* Ссылка на локальный файл. Положи bg.jpg в ту же папку */
             background-image: linear-gradient(rgba(11, 13, 23, 0.45), rgba(11, 13, 23, 0.7)),
-                              url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Elj493PKNIPl4D7otgzi218xOJwtHal-HRPcbJHpdg2l9dDQpCJkXLue&s=10');
+                              url('bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
+            overflow-x: hidden;
         }
 
         .hero {
-            height: 100vh;
+            min-height: 100vh; /* Изменил на min-height, чтобы не обрезалось на мобилках */
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -64,6 +66,24 @@
             padding: 18px 32px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Зеленый кружок вместо эмодзи для единообразия */
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #00ff00;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00ff00;
         }
     </style>
 </head>
@@ -76,7 +96,8 @@
 
     <section class="team">
         <div class="dev-card">
-            🟢 Clobev - Главный Разработчик
+            <div class="status-dot"></div>
+            Clobev - Главный Разработчик
         </div>
     </section>
 
