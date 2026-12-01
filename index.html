@@ -3,318 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krebev Games</title>
+    <title>Главная | Krebev Games</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-color: #0b0d17;
+            --text-color: #ffffff;
+            --text-secondary: #a0a5c0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --panel-bg: rgba(0, 0, 0, 0.7);
+            --sidebar-bg: #05060a;
         }
+        [data-theme="light"] {
+            --bg-color: #f4f6fb;
+            --text-color: #1a1a24;
+            --text-secondary: #555566;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, 0.1);
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --sidebar-bg: #e0e5f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #ffffff;
-            background-color: #0b0d17;
-            background-image: linear-gradient(rgba(11, 13, 23, 0.45), rgba(11, 13, 23, 0.7)),
-                              url('bg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
-            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(11, 13, 23, 0.45), rgba(11, 13, 23, 0.7)), url('bg.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; overflow-x: hidden; transition: background 0.3s, color 0.3s;
+        }
+        [data-theme="light"] body {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.8)), url('bg.jpg');
         }
 
-        /* --- Главный экран --- */
+        /* --- Боковая панель --- */
+        .sidebar {
+            width: 220px; height: 100vh; background: var(--sidebar-bg);
+            position: fixed; top: 0; left: 0; padding: 20px;
+            display: flex; flex-direction: column; border-right: 1px solid var(--card-border); z-index: 1000;
+        }
+        .sidebar h2 { color: #229ED9; margin-bottom: 30px; text-align: center; }
+        .sidebar a {
+            color: var(--text-secondary); text-decoration: none; padding: 12px 15px;
+            margin-bottom: 10px; border-radius: 8px; font-weight: 600; transition: 0.3s;
+        }
+        .sidebar a:hover { background: var(--card-bg); color: var(--text-color); }
+        .sidebar a.active { background: #229ED9; color: #fff; }
+
+        /* --- Настройки (Тема) --- */
+        .settings-btn {
+            margin-top: auto; background: var(--card-bg); color: var(--text-color);
+            border: 1px solid var(--card-border); padding: 10px; border-radius: 8px;
+            cursor: pointer; font-size: 1rem; text-align: center;
+        }
+        .theme-options { display: flex; gap: 5px; margin-top: 10px; }
+        .theme-btn { flex: 1; padding: 8px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .theme-btn.dark { background: #333; color: #fff; }
+        .theme-btn.light { background: #eee; color: #333; }
+
+        /* --- Контент --- */
+        .main-content { margin-left: 220px; width: calc(100% - 220px); }
+        
         .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 20px;
         }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-            margin-bottom: 12px;
-        }
-
-        .hero p {
-            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-            color: #e0e6ff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-            margin-bottom: 30px;
-        }
-
-        /* --- Кнопки и ссылки --- */
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+        .hero p { font-size: clamp(1.1rem, 2.5vw, 1.6rem); margin-bottom: 30px; }
+        
         .btn-tg {
-            display: inline-block;
-            background-color: #229ED9;
-            color: #fff;
-            text-decoration: none;
-            padding: 14px 28px;
-            font-size: 1.2rem;
-            font-weight: 600;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4);
-            transition: transform 0.2s ease, background 0.2s ease;
+            display: inline-block; background-color: #229ED9; color: #fff;
+            text-decoration: none; padding: 14px 28px; font-size: 1.2rem;
+            font-weight: 600; border-radius: 8px; box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4);
+            transition: transform 0.2s;
         }
+        .btn-tg:hover { transform: translateY(-3px); background-color: #1e8bc3; }
+        
+        .socials-note { margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 25px; }
+        .domain-note { background: var(--panel-bg); border: 1px solid var(--card-border); padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; max-width: 650px; line-height: 1.5; }
+        .domain-note span { color: #229ED9; font-weight: 600; }
 
-        .btn-tg:hover {
-            transform: translateY(-3px);
-            background-color: #1e8bc3;
-        }
+        .projects { padding: 80px 20px; background: var(--panel-bg); text-align: center; }
+        .projects h2 { font-size: 2.2rem; margin-bottom: 40px; }
+        .project-list { display: flex; justify-content: center; gap: 20px; }
+        .project-card { background: var(--card-bg); padding: 25px 35px; border-radius: 10px; border-left: 4px solid #FFD700; text-align: left; min-width: 300px; }
+        .project-card h3 { margin-bottom: 8px; font-size: 1.5rem; }
+        .project-status { font-size: 0.85rem; font-weight: 700; color: #FFD700; margin-top: 15px; }
 
-        .socials-note {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: #a0a5c0;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
-        }
-
-        /* --- Блок с предупреждением о домене --- */
-        .domain-note {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: #e0e6ff;
-            max-width: 650px;
-            line-height: 1.5;
-            backdrop-filter: blur(4px);
-        }
-
-        .domain-note span {
-            color: #229ED9;
-            font-weight: 600;
-        }
-
-        /* --- Блок команды --- */
-        .team {
-            min-height: 40vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(4px);
-        }
-
-        .dev-card {
-            font-size: 1.3rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 18px 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
-
-        .dev-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .status-dot {
-            width: 12px;
-            height: 12px;
-            background-color: #00ff00;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #00ff00;
-        }
-
-        /* --- Блок "Почему мы" --- */
-        .features {
-            padding: 80px 20px;
-            background: rgba(0, 0, 0, 0.5);
-            text-align: center;
-        }
-
-        .features h2 {
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-            color: #e0e6ff;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .feature-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .feature-item:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .feature-item h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .feature-item p {
-            font-size: 0.95rem;
-            color: #a0a5c0;
-            line-height: 1.5;
-        }
-
-        /* --- Блок проектов --- */
-        .projects {
-            padding: 80px 20px;
-            background: rgba(0, 0, 0, 0.7);
-            text-align: center;
-        }
-
-        .projects h2 {
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-            color: #e0e6ff;
-        }
-
-        .project-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 25px 35px;
-            border-radius: 10px;
-            border-left: 4px solid #FFD700; /* Желтая плашка */
-            text-align: left;
-            min-width: 300px;
-            transition: background 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .project-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .project-card h3 {
-            margin-bottom: 8px;
-            font-size: 1.5rem;
-        }
-
-        .project-status {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #FFD700; /* Желтый текст для статуса */
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 15px;
-        }
-
-        /* --- Футер --- */
-        footer {
-            padding: 40px 20px;
-            text-align: center;
-            background: #05060a;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-            color: #a0a5c0;
-        }
-
-        footer a {
-            color: #229ED9;
-            text-decoration: none;
-        }
+        footer { padding: 40px 20px; text-align: center; background: var(--sidebar-bg); font-size: 0.9rem; }
+        footer a { color: #229ED9; text-decoration: none; }
     </style>
 </head>
 <body>
 
-    <!-- Главный экран -->
-    <section class="hero">
-        <h1>Krebev Games</h1>
-        <p>Игры для вас</p>
+    <!-- Боковая панель -->
+    <div class="sidebar">
+        <h2>Krebev</h2>
+        <a href="index.html" class="active">Главная</a>
+        <a href="news.html">Новости</a>
         
-        <a href="https://t.me/krebevgames" target="_blank" class="btn-tg">
-            Перейти в Telegram
-        </a>
-        <p class="socials-note">Позже сделаем другие соц. сети</p>
-
-        <div class="domain-note">
-            Если вы сидите с домена <span>krebevgames.root.sx</span> и у вас плохо грузит из России, то заходите через <span>krebevgames.duckdns.org</span> (или наоборот).
-        </div>
-    </section>
-
-    <!-- Команда -->
-    <section class="team">
-        <div class="dev-card">
-            <div class="status-dot"></div>
-            Clobev - Главный Разработчик
-        </div>
-    </section>
-
-    <!-- Почему мы -->
-    <section class="features">
-        <h2>Почему мы?</h2>
-        <div class="feature-grid">
-            <div class="feature-item">
-                <div class="feature-icon">🚀</div>
-                <h3>Быстрая разработка</h3>
-                <p>Мы ценим ваше время и выпускаем обновления так быстро, как это возможно.</p>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">🛠️</div>
-                <h3>Чистый код</h3>
-                <p>Мы не делаем тяп-ляп. Каждый скрипт проходит оптимизацию и тестирование.</p>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">🤝</div>
-                <h3>Связь с игроками</h3>
-                <p>Мы всегда читаем фидбек и прислушиваемся к сообществу в Telegram.</p>
+        <div class="settings-btn">
+            <div>Тема</div>
+            <div class="theme-options">
+                <button class="theme-btn dark" onclick="setTheme('dark')">🌙</button>
+                <button class="theme-btn light" onclick="setTheme('light')">☀️</button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Проекты -->
-    <section class="projects">
-        <h2>Наши проекты</h2>
-        <div class="project-list">
-            <div class="project-card">
-                <h3>Vice Syndicate</h3>
-                <p>Наш главный и амбициозный проект.</p>
-                <div class="project-status">В РАЗРАБОТКЕ</div>
+    <!-- Основной контент -->
+    <div class="main-content">
+        <section class="hero">
+            <h1>Krebev Games</h1>
+            <p>Игры для вас</p>
+            <a href="https://t.me/krebevgames" target="_blank" class="btn-tg">Перейти в Telegram</a>
+            <p class="socials-note">Позже сделаем другие соц. сети</p>
+            <div class="domain-note">
+                Если вы сидите с домена <span>krebevgames.root.sx</span> и у вас плохо грузит из России, то заходите через <span>krebevgames.duckdns.org</span> (или наоборот).
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Футер -->
-    <footer>
-        <p>&copy; 2026 Krebev Games. Все права защищены.</p>
-        <p>Связаться с нами: <a href="https://t.me/krebevgames" target="_blank">@krebevgames</a></p>
-    </footer>
+        <section class="projects">
+            <h2>Наши проекты</h2>
+            <div class="project-list">
+                <div class="project-card">
+                    <h3>Vice Syndicate</h3>
+                    <p>Наш главный и амбициозный проект.</p>
+                    <div class="project-status">В РАЗРАБОТКЕ</div>
+                </div>
+            </div>
+        </section>
 
+        <footer>
+            <p>&copy; 2026 Krebev Games. Все права защищены.</p>
+            <p>Связаться с нами: <a href="https://t.me/krebevgames" target="_blank">@krebevgames</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
 </body>
 </html>
