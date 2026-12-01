@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Новости | Krebev Games</title>
     <style>
-        /* --- Копируем стили из index.html --- */
         :root {
             --bg-color: #0b0d17; --text-color: #ffffff; --text-secondary: #a0a5c0;
             --card-bg: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.1);
             --panel-bg: rgba(0, 0, 0, 0.7); --sidebar-bg: #05060a;
+            --sidebar-width: 220px;
         }
         [data-theme="light"] {
             --bg-color: #f4f6fb; --text-color: #1a1a24; --text-secondary: #555566;
@@ -29,10 +29,13 @@
         }
 
         .sidebar {
-            width: 220px; height: 100vh; background: var(--sidebar-bg);
+            width: var(--sidebar-width); height: 100vh; background: var(--sidebar-bg);
             position: fixed; top: 0; left: 0; padding: 20px;
             display: flex; flex-direction: column; border-right: 1px solid var(--card-border); z-index: 1000;
+            transition: transform 0.3s ease;
         }
+        .sidebar.hidden { transform: translateX(-100%); }
+        
         .sidebar h2 { color: #229ED9; margin-bottom: 30px; text-align: center; }
         .sidebar a {
             color: var(--text-secondary); text-decoration: none; padding: 12px 15px;
@@ -40,6 +43,16 @@
         }
         .sidebar a:hover { background: var(--card-bg); color: var(--text-color); }
         .sidebar a.active { background: #229ED9; color: #fff; }
+        
+        .menu-toggle {
+            position: fixed; top: 20px; left: 20px; z-index: 2000;
+            background: var(--panel-bg); color: var(--text-color);
+            border: 1px solid var(--card-border); padding: 10px 15px;
+            border-radius: 8px; cursor: pointer; font-size: 1.2rem;
+            transition: left 0.3s ease;
+        }
+        .menu-toggle.shifted { left: calc(var(--sidebar-width) + 20px); }
+
         .settings-btn {
             margin-top: auto; background: var(--card-bg); color: var(--text-color);
             border: 1px solid var(--card-border); padding: 10px; border-radius: 8px;
@@ -50,9 +63,12 @@
         .theme-btn.dark { background: #333; color: #fff; }
         .theme-btn.light { background: #eee; color: #333; }
 
-        .main-content { margin-left: 220px; width: calc(100% - 220px); padding: 60px 20px; }
+        .main-content { 
+            margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); 
+            padding: 60px 20px; transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+        .main-content.expanded { margin-left: 0; width: 100%; }
 
-        /* --- Стили для новостей --- */
         .news-header { text-align: center; margin-bottom: 50px; }
         .news-header h1 { font-size: 3rem; margin-bottom: 10px; }
         
@@ -72,7 +88,9 @@
 </head>
 <body>
 
-    <div class="sidebar">
+    <button class="menu-toggle" id="menuBtn" onclick="toggleSidebar()">☰</button>
+
+    <div class="sidebar" id="sidebar">
         <h2>Krebev</h2>
         <a href="index.html">Главная</a>
         <a href="news.html" class="active">Новости</a>
@@ -86,30 +104,27 @@
         </div>
     </div>
 
-    <div class="main-content">
+    <div class="main-content" id="mainContent">
         <div class="news-header">
             <h1>Новости</h1>
             <p style="color: var(--text-secondary);">Последние обновления Krebev Games</p>
         </div>
 
         <div class="news-container">
-            <!-- НОВОСТЬ 1 -->
             <div class="news-item">
                 <span class="news-date">???</span>
                 <h3>Пусто</h3>
-                <p>Новости нет.</p>
+                <p>?</p>
             </div>
             
-            <!-- НОВОСТЬ 2 -->
             <div class="news-item">
-                <span class="news-date">1 Ноября 2026</span>
+                <span class="news-date">01 Декабря 2026</span>
                 <h3>Прогресс в разработке Vice Syndicate</h3>
                 <p>Мы закончили работу над базовой механикой стрельбы и физикой персонажа. В скором времени выложим первый геймплейный тизер в Telegram.</p>
             </div>
             
-            <!-- НОВОСТЬ 3 -->
             <div class="news-item">
-                <span class="news-date">1 Ноября 2026</span>
+                <span class="news-date">01 Декабря 2026</span>
                 <h3>Добро пожаловать!</h3>
                 <p>Сайт Krebev Games официально запущен. Следите за обновлениями, здесь будут появляться самые важные новости о наших проектах.</p>
             </div>
@@ -122,6 +137,24 @@
     </div>
 
     <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const menuBtn = document.getElementById('menuBtn');
+            
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('expanded');
+            menuBtn.classList.toggle('shifted');
+            
+            localStorage.setItem('sidebarHidden', sidebar.classList.contains('hidden'));
+        }
+
+        if (localStorage.getItem('sidebarHidden') === 'true') {
+            document.getElementById('sidebar').classList.add('hidden');
+            document.getElementById('mainContent').classList.add('expanded');
+            document.getElementById('menuBtn').classList.add('shifted');
+        }
+
         function setTheme(theme) {
             if (theme === 'light') {
                 document.documentElement.setAttribute('data-theme', 'light');
